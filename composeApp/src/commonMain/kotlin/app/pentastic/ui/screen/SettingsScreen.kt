@@ -46,6 +46,8 @@ import app.pentastic.ui.theme.AppTheme
 import app.pentastic.ui.theme.AppTheme.colors
 import app.pentastic.ui.theme.captionBarHeight
 import app.pentastic.ui.viewmodel.MainViewModel
+import app.pentastic.notification.PermissionHandler
+import org.koin.compose.koinInject
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.Font
 import org.koin.compose.viewmodel.koinViewModel
@@ -58,12 +60,15 @@ fun SettingsScreen(
     onNavigateToTrash: () -> Unit,
 ) {
     val viewModel = koinViewModel<MainViewModel>()
+    val permissionHandler: PermissionHandler = koinInject()
     val uriHandler = LocalUriHandler.current
     val clipboardManager = LocalClipboardManager.current
     val coroutineScope = rememberCoroutineScope()
 
     val themeMode by viewModel.themeMode.collectAsState()
     var showThemeDialog by remember { mutableStateOf(false) }
+    var screensaverPath by remember { mutableStateOf(permissionHandler.getScreensaverFolderPath()) }
+    var showScreensaverDialog by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -152,6 +157,11 @@ fun SettingsScreen(
                 uriHandler.openUri("https://play.google.com/store/apps/details?id=app.pentastic")
             }
         )
+        SettingsItem(
+            icon = { Icon(Icons.Default.Palette, contentDescription = null, tint = colors.icon, modifier = Modifier.size(22.dp)) },
+            title = "Screensaver Folder & Preview",
+            onClick = { showScreensaverDialog = true }
+        )
 
     }
 
@@ -162,6 +172,45 @@ fun SettingsScreen(
             onConfirm = { selectedTheme ->
                 viewModel.setThemeMode(selectedTheme)
                 showThemeDialog = false
+            }
+        )
+    }
+
+    if (showScreensaverDialog) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showScreensaverDialog = false },
+            title = { Text("Screensaver Settings", color = colors.primaryText) },
+            text = {
+                Column {
+                    Text("Local Folder Path for Screensaver:", color = colors.primaryText)
+                    Spacer(Modifier.height(8.dp))
+                    androidx.compose.material3.OutlinedTextField(
+                        value = screensaverPath,
+                        onValueChange = { screensaverPath = it },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    onClick = {
+                        permissionHandler.setScreensaverFolderPath(screensaverPath)
+                        showScreensaverDialog = false
+                    }
+                ) {
+                    Text("Save")
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(
+                    onClick = {
+                        permissionHandler.setScreensaverFolderPath(screensaverPath)
+                        showScreensaverDialog = false
+                        permissionHandler.launchScreensaver()
+                    }
+                ) {
+                    Text("Save & Preview")
+                }
             }
         )
     }

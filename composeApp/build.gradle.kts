@@ -26,6 +26,9 @@ kotlin {
         androidResources {
             enable = true
         }
+
+        withHostTest {}
+        withDeviceTest {}
     }
     compilerOptions {
         optIn.add("kotlin.time.ExperimentalTime")

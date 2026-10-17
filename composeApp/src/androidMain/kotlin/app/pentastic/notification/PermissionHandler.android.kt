@@ -63,4 +63,26 @@ actual class PermissionHandler(
             context.startActivity(intent)
         }
     }
+
+    actual fun launchScreensaver() {
+        val intent = Intent().apply {
+            setClassName(context.packageName, "com.cmt.copymethat.ScreensaverActivity")
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        }
+        try {
+            context.startActivity(intent)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    actual fun getScreensaverFolderPath(): String {
+        val prefs = context.getSharedPreferences("screensaver_prefs", Context.MODE_PRIVATE)
+        return prefs.getString("screensaver_folder_path", context.getExternalFilesDir(null)?.absolutePath ?: context.filesDir.absolutePath) ?: ""
+    }
+
+    actual fun setScreensaverFolderPath(path: String) {
+        val prefs = context.getSharedPreferences("screensaver_prefs", Context.MODE_PRIVATE)
+        prefs.edit().putString("screensaver_folder_path", path).apply()
+    }
 }

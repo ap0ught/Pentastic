@@ -7,4 +7,7 @@ expect class PermissionHandler {
     fun requestNotificationPermission(onResult: (Boolean) -> Unit)
     fun openAppSettings()
     fun openExactAlarmSettings()
+    fun launchScreensaver()
+    fun getScreensaverFolderPath(): String
+    fun setScreensaverFolderPath(path: String)
 }
