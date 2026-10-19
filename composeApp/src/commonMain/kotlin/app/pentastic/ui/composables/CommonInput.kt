@@ -116,9 +116,6 @@ fun CommonInput(
                 onClick = {
                     if (text.isNotBlank()) {
                         onActionClick()
-                    } else {
-                        focusRequester.requestFocus()
-                        keyboardController?.show()
                     }
                 }
             ) {
