@@ -9,6 +9,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import app.pentastic.ui.screen.ArchivedNotesScreen
 import app.pentastic.ui.screen.HomeScreen
+import app.pentastic.ui.screen.RemoteEditScreen
 import app.pentastic.ui.screen.SettingsScreen
 import app.pentastic.ui.screen.TimelineScreen
 import app.pentastic.ui.screen.TrashScreen
@@ -47,6 +48,16 @@ fun SetupNavGraph(
                 },
                 onNavigateToTrash = {
                     navController.navigate(Screen.Trash.route)
+                },
+                onNavigateToRemoteEdit = {
+                    navController.navigate(Screen.RemoteEdit.route)
+                }
+            )
+        }
+        composable(route = Screen.RemoteEdit.route) {
+            RemoteEditScreen(
+                onNavigateBack = {
+                    navController.popBackStack()
                 }
             )
         }

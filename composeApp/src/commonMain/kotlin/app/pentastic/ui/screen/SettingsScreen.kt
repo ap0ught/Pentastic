@@ -58,6 +58,7 @@ import pentastic.composeapp.generated.resources.Res
 fun SettingsScreen(
     onNavigateBack: () -> Unit = {},
     onNavigateToTrash: () -> Unit,
+    onNavigateToRemoteEdit: () -> Unit = {},
 ) {
     val viewModel = koinViewModel<MainViewModel>()
     val permissionHandler: PermissionHandler = koinInject()
@@ -161,6 +162,20 @@ fun SettingsScreen(
             icon = { Icon(Icons.Default.Palette, contentDescription = null, tint = colors.icon, modifier = Modifier.size(22.dp)) },
             title = "Screensaver Folder & Preview",
             onClick = { showScreensaverDialog = true }
+        )
+
+        SettingsItem(
+            icon = { Icon(Icons.Default.Share, contentDescription = null, tint = colors.icon, modifier = Modifier.size(22.dp)) },
+            title = "Remote edit via QR",
+            onClick = onNavigateToRemoteEdit,
+            trailing = {
+                Icon(
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = colors.hint,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
         )
 
     }

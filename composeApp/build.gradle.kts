@@ -57,6 +57,13 @@ kotlin {
 
             implementation(libs.koin.android)
             implementation(libs.koin.androidx.compose)
+
+            implementation("com.google.zxing:core:3.5.2")
+        }
+        jvmMain.dependencies {
+            implementation(compose.desktop.currentOs)
+            implementation(libs.kotlinx.coroutines.swing)
+            implementation("com.google.zxing:core:3.5.2")
         }
         commonMain.dependencies {
             implementation(libs.reorderable)
@@ -86,11 +93,6 @@ kotlin {
             implementation(libs.kotlinx.datetime)
 
             implementation(libs.ui.backhandler)
-        }
-
-        jvmMain.dependencies {
-            implementation(compose.desktop.currentOs)
-            implementation(libs.kotlinx.coroutines.swing)
         }
 
         commonTest.dependencies {
